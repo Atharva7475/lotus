@@ -1,22 +1,22 @@
-# Lily Point-Lines
+# Lotus Point-Lines
 
-A single-file WebGL animation of a lily plant, rendered entirely using thousands of tiny points and thin lines against a black background.
+A single-file WebGL animation of a lotus plant, rendered entirely using thousands of tiny points and thin lines against a black background.
 
 Built with native HTML, CSS, JavaScript, and WebGL, without external libraries or a build process.
 
 ## Preview
 
-The following image illustrates the visual output of the project.
+The following image illustrates the visual output style of the project (originally from the lily scene).
 
 ![lilies-Lines preview](preview.png)
 
 ## What's in the Scene
 
-- **Three fully bloomed lilies:** Each featuring six curved petals arranged in two layers, with pink and crimson gradients, pale edges, and detailed markings.
-- **One wilted lily:** Featuring drooping petals and faded yellow-pink tones.
-- **One flower bud:** A ribbed, closed bud with green and yellow color transitions.
-- **Leaves:** Green leaves procedurally generated from individual points.
-- **Branching stems:** Connecting the flowers, bud, and leaves into a single plant structure.
+- **Three fully bloomed lotuses:** Each featuring overlapping cupped petals arranged in three concentric layers, with creamy-blush to rose and crimson gradients, pale luminous edges, longitudinal veins, a central dimpled seed pod receptacle, and a golden stamen crown.
+- **One wilted lotus:** Featuring drooping petals and faded yellow-pink parchment tones around a dried seed pod.
+- **One flower bud:** A plump, teardrop-shaped closed lotus bud with green-to-cream and rose-crimson color transitions.
+- **Leaves:** Circular scalloped peltate lotus pads procedurally generated from individual points with radial veins.
+- **Branching stems:** Connecting the flowers, bud, wilted bloom, and lotus pads into a single plant structure.
 - **Connecting lines:** Subtle lines between nearby surface points, adding depth and structure to the composition.
 - **Organic animation:** Slow breathing-like movement, surface ripples, and a fine grain shimmer.
 
@@ -65,10 +65,10 @@ All settings and scene-generation logic are contained in `index.html`.
 | Flower positions and sizes | `F` array inside `buildScene()`                                            |
 | Wilted flower              | `wilt` object inside `buildScene()`                                        |
 | Bud position and size      | `bud` object inside `buildScene()`                                         |
-| Leaf positions and sizes   | `addLeaf()` calls inside `buildScene()`                                    |
+| Leaf positions and sizes   | `leaves` array and `addLeaf()` calls inside `buildScene()`                 |
 | Color palette              | `C` object                                                                 |
 | Petal shape and curvature  | `petalSurface()` and `petalOpts()`                                         |
-| Flower stamens and anthers | `addStamens()`                                                             |
+| Seed pod and stamens       | `addStamens()`                                                             |
 | Point density              | Point counts inside `addPetal()`, `addLeaf()`, `addBud()`, and `addStem()` |
 | Connecting lines           | Connection-generation section inside `buildScene()`                        |
 | Wobble and shimmer         | `flow()` function in the vertex shader                                     |
@@ -78,6 +78,7 @@ All settings and scene-generation logic are contained in `index.html`.
 ```text
 .
 ├── index.html
+├── lily.html
 ├── README.md
 └── preview.png
 ```
@@ -86,6 +87,6 @@ All settings and scene-generation logic are contained in `index.html`.
 
 The entire animation is contained in a single HTML file.
 
-JavaScript procedurally generates the geometry of the flowers, petals, leaves, buds, and stems. The generated geometry is stored as point and line data and rendered directly through WebGL.
+JavaScript procedurally generates the geometry of the lotus blooms, seed pods, stamens, petals, peltate leaves, bud, and stems. The generated geometry is stored as point and line data and rendered directly through WebGL.
 
 The vertex shader introduces subtle deformation, organic movement, and shimmer effects, giving the plant a continuously animated appearance.
