@@ -17,7 +17,6 @@ The following image illustrates the visual output style of the project (original
 - **One flower bud:** A plump, teardrop-shaped closed lotus bud with green-to-cream and rose-crimson color transitions.
 - **Leaves:** Circular scalloped peltate lotus pads procedurally generated from individual points with radial veins.
 - **Branching stems:** Connecting the flowers, bud, wilted bloom, and lotus pads into a single plant structure.
-- **Connecting lines:** Subtle lines between nearby surface points, adding depth and structure to the composition.
 - **Organic animation:** Slow breathing-like movement, surface ripples, and a fine grain shimmer.
 
 ## Technologies Used
@@ -31,7 +30,7 @@ No external libraries or frameworks are required.
 
 ## Run It
 
-Simply open `index.html` in a modern browser with WebGL support.
+Simply open `lotus.html` in a modern browser with WebGL support.
 
 No installation, dependencies, or build step is needed.
 
@@ -49,15 +48,19 @@ http://localhost:8000
 
 ## Controls
 
-| Input          | Effect                                     |
-| -------------- | ------------------------------------------ |
-| Move the mouse | Gently rotates the whole plant             |
-| Move a finger  | Rotates the plant on touch-enabled devices |
-| `Space`        | Pause / resume the animation               |
+| Input                    | Effect                                                           |
+| ------------------------ | ---------------------------------------------------------------- |
+| Drag with mouse          | Freely rotates the plant 360° in any direction (with inertia)    |
+| Drag / pinch with finger | 360° rotation and pinch zoom on touch-enabled devices            |
+| Mouse wheel              | Zoom in / out                                                    |
+| `Arrow` keys / `WASD`    | Continuously rotate 360° left, right, up, or down                |
+| `Q` / `E`                | Roll 360° counter-clockwise / clockwise                          |
+| `R` or double-click      | Reset orientation and zoom                                       |
+| `Space`                  | Pause / resume the organic animation                             |
 
 ## Tweaking It
 
-All settings and scene-generation logic are contained in `index.html`.
+All settings and scene-generation logic are contained in `lotus.html`.
 
 | What                       | Where                                                                      |
 | -------------------------- | -------------------------------------------------------------------------- |
@@ -70,14 +73,13 @@ All settings and scene-generation logic are contained in `index.html`.
 | Petal shape and curvature  | `petalSurface()` and `petalOpts()`                                         |
 | Seed pod and stamens       | `addStamens()`                                                             |
 | Point density              | Point counts inside `addPetal()`, `addLeaf()`, `addBud()`, and `addStem()` |
-| Connecting lines           | Connection-generation section inside `buildScene()`                        |
 | Wobble and shimmer         | `flow()` function in the vertex shader                                     |
 
 ## Project Structure
 
 ```text
 .
-├── index.html
+├── lotus.html
 ├── lily.html
 ├── README.md
 └── preview.png
